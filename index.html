@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100d1b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src https://*.trycloudflare.com; connect-src 'self' https://*.trycloudflare.com; base-uri 'none'; form-action 'none'">
+<title>일곱 번째 귀환선 · 던전앤드래곤 Ⅲ 팬메이드</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 50% 55%,#33203b,#100d1b 70%);margin:0;color:#fff7e3;font-family:system-ui,sans-serif;text-align:center}
+main,iframe{width:100%;height:100vh;height:100dvh;border:0}
+main{display:grid;place-content:center;padding:22px}iframe{position:fixed;inset:0;background:#100d1b} [hidden]{display:none!important}
+svg{width:110px;margin:0 auto 18px;filter:drop-shadow(0 0 14px #ff9b3a33)}
+small{color:#eeac55;font:700 12px monospace;letter-spacing:4px}
+h1{font-size:clamp(24px,6vw,36px);margin:9px 0}p{color:#ccc7df;line-height:1.7;font-size:15px;white-space:pre-line;word-break:keep-all;min-height:3.4em}
+button{background:#ffd175;color:#291812;font:700 15px system-ui;border:0;padding:12px 25px;cursor:pointer;margin:auto;box-shadow:0 4px #ad6629}
+</style>
+<script src="gate.js" defer></script>
+</head>
+<body>
+<main id="splash">
+<svg viewBox="0 0 60 42" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#cc773b" d="M28 0h3v29h-3zM12 26h37v4h-4v4h-4v3H20v-3h-4v-4h-4z"/>
+<path fill="#fff2b5" d="M26 6v18H11v-4h4v-4h4v-5h4V6zM33 9h4v4h4v4h4v4h4v3H33z"/>
+<path fill="#f26344" d="M31 0h13v2h-4v2h4v1H31z"/><path fill="#7edacb" d="M4 34h9v2H4zM14 39h15v2H14zM32 39h10v2H32zM45 35h12v2H45z"/>
+</svg>
+<small>4 PLAYER CO-OP</small>
+<h1>일곱 번째 귀환선</h1>
+<p id="message" role="status">원정 서버에 연결하고 있습니다.</p>
+<button id="retry" hidden>다시 연결</button>
+<noscript>브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+</main>
+<iframe id="game" title="던전앤드래곤 Ⅲ 4인 원정" hidden referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-modals" allow="fullscreen; clipboard-write; gamepad" allowfullscreen></iframe>
+</body>
+</html>

@@ -1,0 +1,65 @@
+'use strict';
+const portal = new URL('./',location.href).href;
+const frame = document.getElementById('game');
+const splash = document.getElementById('splash');
+const message = document.getElementById('message');
+const retry = document.getElementById('retry');
+let running = false, timer, active = '';
+function show(page){
+  frame.src=active+page;
+  frame.hidden=false;
+  splash.hidden=true;
+}
+function target(){
+  const match=location.hash.match(/^#room=([\w-]{14})\.([\w-]{32})$/);
+  if(match)return '/room/'+match[1]+'#'+match[2];
+  if(location.hash==='#play')return '/play';
+  if(location.hash.startsWith('#room'))return '';
+  return '/';
+}
+async function get(url){
+  const control=new AbortController();
+  const timeout=setTimeout(()=>control.abort(),9500);
+  try{
+    const result=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:control.signal});
+    if(!result.ok) throw Error();
+    return await result.json();
+  }finally{clearTimeout(timeout);}
+}
+async function connect(){
+  if(running)return;
+  clearTimeout(timer);
+  const path=target();
+  if(!path){
+    message.textContent='초대 주소가 올바르지 않습니다.\n방장에게 초대 링크 전체를 다시 받아 주세요.';
+    retry.hidden=false;
+    retry.textContent='홈페이지로';
+    retry.onclick=()=>location.replace(portal);
+    return;
+  }
+  running=true;
+  retry.hidden=true;
+  message.textContent='원정 서버에 연결하고 있습니다.';
+  try{
+    const route=await get('route.json?time='+Date.now());
+    if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(route.origin))throw Error();
+    const identity=await get(route.origin+'/portal-check');
+    if(identity.portal!==portal)throw Error();
+    active=route.origin;
+    show(path);
+  }catch{
+    message.textContent='원정 서버의 응답을 기다리고 있습니다.\n15초 뒤 자동으로 다시 연결합니다.';
+    retry.textContent='지금 다시 연결';
+    retry.onclick=connect;
+    retry.hidden=false;
+    timer=setTimeout(connect,15000);
+  }finally{running=false;}
+}
+window.addEventListener('hashchange',()=>location.reload());
+window.addEventListener('message',e=>{
+  if(!active||e.origin!==active||e.source!==frame.contentWindow)return;
+  const hash=e.data?.seventhShip;
+  if(typeof hash==='string'&&/^(?:#room=[\w-]{14}\.[\w-]{32}|#play|)$/.test(hash))
+    history.replaceState(null,'',portal+hash);
+});
+connect();
