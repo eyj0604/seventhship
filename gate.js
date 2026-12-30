@@ -11,7 +11,7 @@ function show(page){
   splash.hidden=true;
 }
 function target(){
-  if(/^#watch=[A-HJ-NP-Z2-9]{10}$/.test(location.hash)||['#ashes','#world'].includes(location.hash))return '/'+location.hash;
+  if(/^#watch=[A-HJ-NP-Z2-9]{10}$/.test(location.hash)||['#ashes','#world','#port','#inn'].includes(location.hash))return '/'+location.hash;
   const match=location.hash.match(/^#room=([\w-]{14})\.([\w-]{32})$/);
   if(match)return '/room/'+match[1]+'#'+match[2];
   if(location.hash==='#play')return '/play';
@@ -60,7 +60,7 @@ window.addEventListener('hashchange',()=>location.reload());
 window.addEventListener('message',e=>{
   if(!active||e.origin!==active||e.source!==frame.contentWindow)return;
   const hash=e.data?.seventhShip;
-  if(typeof hash==='string'&&/^(?:#room=[\w-]{14}\.[\w-]{32}|#play|#ashes|#world|)$/.test(hash))
+  if(typeof hash==='string'&&/^(?:#room=[\w-]{14}\.[\w-]{32}|#play|#ashes|#world|#port|#inn|)$/.test(hash))
     history.replaceState(null,'',portal+hash);
 });
 connect();
