@@ -11,7 +11,7 @@ function show(page){
   splash.hidden=true;
 }
 function target(){
-  if(/^#watch=[A-HJ-NP-Z2-9]{10}$/.test(location.hash)||['#ashes','#world','#port','#inn','#realm','#journal','#house','#tower','#raid','#story','#town','#weekly','#market','#forge','#fish','#card','#library','#hall','#visits','#flag','#outfit','#evolve','#stable','#daily','#shops','#league','#festival','#duel','#relic','#snow','#desert','#forest','#arcane'].includes(location.hash))return '/'+location.hash;
+  if(/^#watch=[A-HJ-NP-Z2-9]{10}$/.test(location.hash)||['#ashes','#world','#port','#inn','#realm','#journal','#house','#tower','#raid','#story','#town','#weekly','#market','#forge','#fish','#card','#library','#hall','#visits','#flag','#outfit','#evolve','#stable','#daily','#shops','#league','#festival','#duel','#relic','#snow','#desert','#forest','#arcane','#ready','#whisper','#trade','#escort','#secret','#scout','#photo','#replay','#riddle','#banners'].includes(location.hash))return '/'+location.hash;
   const match=location.hash.match(/^#room=([\w-]{14})\.([\w-]{32})$/);
   if(match)return '/room/'+match[1]+'#'+match[2];
   if(location.hash==='#play')return '/play';
@@ -60,7 +60,7 @@ window.addEventListener('hashchange',()=>location.reload());
 window.addEventListener('message',e=>{
   if(!active||e.origin!==active||e.source!==frame.contentWindow)return;
   const hash=e.data?.seventhShip;
-  if(typeof hash==='string'&&/^(?:#room=[\w-]{14}\.[\w-]{32}|#play|#ashes|#world|#port|#inn|#realm|#journal|#house|#tower|#raid|#story|#town|#weekly|#market|#forge|#fish|#card|#library|#hall|#visits|#flag|#outfit|#evolve|#stable|#daily|#shops|#league|#festival|#duel|#relic|#snow|#desert|#forest|#arcane|)$/.test(hash))
+  if(typeof hash==='string'&&/^(?:#room=[\w-]{14}\.[\w-]{32}|#play|#ashes|#world|#port|#inn|#realm|#journal|#house|#tower|#raid|#story|#town|#weekly|#market|#forge|#fish|#card|#library|#hall|#visits|#flag|#outfit|#evolve|#stable|#daily|#shops|#league|#festival|#duel|#relic|#snow|#desert|#forest|#arcane|#ready|#whisper|#trade|#escort|#secret|#scout|#photo|#replay|#riddle|#banners|)$/.test(hash))
     history.replaceState(null,'',portal+hash);
 });
 connect();
